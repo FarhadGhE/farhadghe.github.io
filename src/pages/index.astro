@@ -24,6 +24,15 @@ const rich = (s: string) => esc(s)
 const plain = (s: string) => s.replace(/\*\*/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
 const first = (s: string) => (plain(s).match(/^.*?[.!?](?=\s|$)/) || [plain(s)])[0];
 const rest = (s: string) => plain(s).slice(first(s).length).trim();
+// A fact may end with links, "[label](https://…)": they go under it in a row, like a thing's.
+const LINKS_AT_END = /(?:\s*\[[^\]]+\]\(https?:[^)\s]+\))+$/;
+const linkRow = (links: { label: string; href: string }[]) =>
+  links.length ? `<div class="links">${links.map((l) => outside(l.href, esc(l.label))).join('')}</div>` : '';
+const factMore = (s: string) => {
+  const end = s.match(LINKS_AT_END)?.[0] ?? '';
+  const links = [...end.matchAll(/\[([^\]]+)\]\(([^)\s]+)\)/g)].map(([, label, href]) => ({ label, href }));
+  return `<p>${rich(rest(s.slice(0, s.length - end.length)))}</p>${linkRow(links)}`;
+};
 const bolds = (s: string) => [...s.matchAll(/\*\*(.+?)\*\*/g)].map((m) => plain(m[1]));
 const num = (i: number) => String(i + 1).padStart(2, '0');
 
@@ -52,7 +61,7 @@ for (const entry of sections) {
       const facts = factsPart.trim().split(/\n(?=- )/).map((t) => t.replace(/^- /, '').replace(/\s*\n\s*/g, ' '));
       parts.push({
         title: factsTitle,
-        lines: facts.map((t, i) => ({ n: num(i), kind: 'mid', line: esc(first(t)), more: `<p>${rich(rest(t))}</p>` })),
+        lines: facts.map((t, i) => ({ n: num(i), kind: 'mid', line: esc(first(t)), more: factMore(t) })),
       });
     }
   }
@@ -84,8 +93,7 @@ for (const entry of sections) {
         pic = `<span class="pic"><img src="${img.src}" alt="" width="54" height="54" loading="lazy" decoding="async"></span>`;
       }
       const text = t.text.split('\n').map((x) => `<p>${rich(x)}</p>`).join('');
-      const links = t.links.length ? `<div class="links">${t.links.map((l) => outside(l.href, esc(l.label))).join('')}</div>` : '';
-      lines.push({ n: num(i), kind: 'mid thing', line: `${pic}${esc(t.title)}<span class="state">${esc(t.state)}</span>`, more: text + links });
+      lines.push({ n: num(i), kind: 'mid thing', line: `${pic}${esc(t.title)}<span class="state">${esc(t.state)}</span>`, more: text + linkRow(t.links) });
     }
     parts.push({ title: d.title, lines });
   }
