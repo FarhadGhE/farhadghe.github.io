@@ -13,6 +13,8 @@ social:
     href: https://x.com/farhadge
   - label: YouTube
     href: https://www.youtube.com/@farhadge
+  - label: farhad@fargh.com
+    href: mailto:farhad@fargh.com
 footer:
   - Made with flow and Astro.
   - No cookies, no trackers.
@@ -35,7 +37,7 @@ sources:
   - "The line above the name: none. Farhad dropped \"Last seen in Yerevan\" on 2026-11-21 23:57 (\"last seen in yerevan -> drop it\"); it was the draft's joke on Farhad's getting-lost post. Earlier Farhad asked for the x, y, z line to go (2026-11-14 23:06). No employer or job title is named up front (Farhad, 2026-11-14 20:52)."
   - "The description: the same facts in one sentence."
   - "The order of the page, Farhad first and the side projects last: Farhad's request of 2026-11-06 (FirstVersion round 02): \"I'd rather introduce myself and then in the very bottom mention btw I have created these things on my spare time\"."
-  - "The links: the 2021 site's _config.yml (Twitter farhadge, GitHub FarhadGhE, LinkedIn farhadghe) and Farhad's request (GitHub, LinkedIn, X and YouTube). Each answered 200 on 2026-11-04."
+  - "The links: the 2021 site's _config.yml (Twitter farhadge, GitHub FarhadGhE, LinkedIn farhadghe) and Farhad's request (GitHub, LinkedIn, X and YouTube). Each answered 200 on 2026-11-04. The email address, last in the row: Farhad's request of 2026-12-23 (\"add them to the websites. farhad@fargh.com to fargh.com\")."
   - "The two buttons' words, readAll and foldAll: the coordinator's words of FirstVersion round 15's Skim sample, published as they are at Farhad's yes (round 17)."
   - "The footer: the page loads nothing from another site (fonts self-hosted, no analytics); since FirstVersion round 02 the video is a link to YouTube, not a player on the page."
   - "The name: \"Farhad Gholami\" on the page, the full name in the title (FirstVersion round 01, summary v1, Q7)."
